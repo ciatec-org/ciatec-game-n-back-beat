@@ -12,3 +12,8 @@
 - Lacunas: nenhuma. Tentativas 1-5 vêm da US-07.6; distintos, da L-34; resposta, da L-12.
 - Aluno monta: asset PhaseSettings em Assets/_Project/ScriptableObjects/PhaseSettings/ com os valores do S1 e confere que BPM 150 volta a 120.
 - Falta: T-01.1.3 (ícones).
+
+## T-01.2.1 / T-01.2.2: build Windows
+- Classe: WindowsBuild (Ritmo.Editor), menu Ritmo > Build > Windows. Saída em ../Builds/Ritmo-Windows/Ritmo.exe. Testes: WindowsBuildTests (EditMode), 3 verdes.
+- Player Settings (nome e ícone) configurados; build gerada sem erro.
+- Falta: abrir o Ritmo.exe num Windows e conferir nome, ícone e chegada à 01_Profile (cenário 2). US-01.2 segue em progresso.

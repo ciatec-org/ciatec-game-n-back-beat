@@ -1,6 +1,6 @@
 {
     "name": "Ritmo.Tests.EditMode",
-    "references": ["Ritmo.Core", "Ritmo.Audio", "Ritmo.NBack", "Ritmo.Adaptive", "Ritmo.Session", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "references": ["Ritmo.Core", "Ritmo.Audio", "Ritmo.NBack", "Ritmo.Adaptive", "Ritmo.Session", "Ritmo.Editor", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
