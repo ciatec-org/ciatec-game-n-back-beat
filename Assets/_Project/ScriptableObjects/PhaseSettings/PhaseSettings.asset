@@ -15,7 +15,7 @@ MonoBehaviour:
   n: 1
   blocksPerPhase: 6
   attempts: 3
-  bpm: 60
+  bpm: 120
   probesPerPhase: 3
   distinctStimuli: 5
   responseTimeSeconds: 10
