@@ -12,3 +12,11 @@
 - Lacunas: nenhuma. Tentativas 1-5 vêm da US-07.6; distintos, da L-34; resposta, da L-12.
 - Aluno monta: asset PhaseSettings em Assets/_Project/ScriptableObjects/PhaseSettings/ com os valores do S1 e confere que BPM 150 volta a 120.
 - Falta: T-01.1.3 (ícones).
+
+## T-01.2.2: item de menu da build Windows
+- Classe: WindowsBuild (Ritmo.Editor), menu Ritmo > Build > Windows. Usa as cenas ativas do Build Profiles; não monta cena nem asset. Saída: pasta irmã do projeto, `../Builds/Ritmo-Windows/Ritmo.exe` (fora do repositório).
+- Testes: WindowsBuildTests (EditMode), 3. Exigem "Ritmo.Editor" em `references` de Ritmo.Tests.EditMode.asmdef (ver abaixo). Rodar também PhaseSettingsTests.
+- Lacunas: nome e ícone do jogo (T-01.2.1) em `ABERTA`, ver Docs/decisoes-provisorias.md.
+- Aluno monta (T-01.2.1): Player Settings > Product Name e Default Icon; Build Profiles Windows com as 5 cenas; rodar Ritmo > Build > Windows com o Editor aberto; abrir `Ritmo.exe` e conferir nome, ícone e chegada à 01_Profile.
+- Fica para o marco: abrir a build no PC (critério só visível jogando).
+- Commit sugerido: `US-01.2: item de menu da build Windows`
