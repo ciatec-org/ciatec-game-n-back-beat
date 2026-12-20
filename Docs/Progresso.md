@@ -17,3 +17,7 @@
 - Classe: WindowsBuild (Ritmo.Editor), menu Ritmo > Build > Windows. Saída em ../Builds/Ritmo-Windows/Ritmo.exe. Testes: WindowsBuildTests (EditMode), 3 verdes.
 - Player Settings (nome e ícone) configurados; build gerada sem erro.
 - Falta: abrir o Ritmo.exe num Windows e conferir nome, ícone e chegada à 01_Profile (cenário 2). US-01.2 segue em progresso.
+
+# T-01.1.3: Desenhar ou escolher os ícones universais do jogo (play, pausa, volume, silenciar, recarregar, voltar ao início, porta, pasta e a escada do [Mais fácil]) e importá-los
+
+- ícones importados em Assets/_Project/Art/Icons/ como Sprite; origem em LICENSES.md
