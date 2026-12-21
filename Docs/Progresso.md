@@ -12,3 +12,13 @@
 - Lacunas: nenhuma. Tentativas 1-5 vêm da US-07.6; distintos, da L-34; resposta, da L-12.
 - Aluno monta: asset PhaseSettings em Assets/_Project/ScriptableObjects/PhaseSettings/ com os valores do S1 e confere que BPM 150 volta a 120.
 - Falta: T-01.1.3 (ícones).
+
+## US-01.2 / T-01.2.1 e T-01.2.2: build Windows (EM PROGRESSO)
+- Classe: WindowsBuild (Ritmo.Editor), menu Ritmo > Build > Windows. Usa as cenas ativas do Build Profiles; saída em ../Builds/Ritmo-Windows/Ritmo.exe (fora do repositório). Testes: WindowsBuildTests (EditMode), 3 verdes. Ritmo.Tests.EditMode.asmdef passou a referenciar Ritmo.Editor.
+- Feito: Product Name "Ritmo" no Player Settings; build gerada sem erro (cenário 1).
+- Pendente: (1) ícone do jogo no Player Settings (Default Icon), aguardando a escolha da arte, ver Docs/decisoes-provisorias.md; (2) abrir o Ritmo.exe num Windows e conferir nome, ícone e chegada à 01_Profile (cenário 2).
+- A US-01.2 só fecha quando os dois itens pendentes estiverem feitos.
+
+# T-01.1.3: Desenhar ou escolher os ícones universais do jogo (play, pausa, volume, silenciar, recarregar, voltar ao início, porta, pasta e a escada do [Mais fácil]) e importá-los
+
+- ícones importados em Assets/_Project/Art/Icons/ como Sprite; origem em LICENSES.md
