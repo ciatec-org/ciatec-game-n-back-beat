@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Ritmo.Audio::Ritmo.Audio.StimulusBank
   entries:
   - id: gota
-    clip: {fileID: 8300000, guid: 5c0293ed178241c7a9031723947293e7, type: 3}
+    clip: {fileID: 8300000, guid: dc07b695538a6b2349761f29c6be8762, type: 3}
   - id: tambor
     clip: {fileID: 8300000, guid: 67a179421d9e7e3aeb3f73abfdc45fb5, type: 3}
   - id: toc
