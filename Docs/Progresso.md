@@ -29,3 +29,11 @@
 - Aluno monta: importar os 5 WAV; criar o asset StimulusBank (Create > Ritmo > Stimulus Bank) em Assets/_Project/ScriptableObjects/Stimuli/ e preencher 5 linhas em Entries (id: gota, tambor, toc, chocalho, assobio; clip: o WAV de mesmo nome).
 - Lacunas: nenhuma. Os ids em texto minúsculo são decisão interna.
 - Falta para a story: T-02.1.2 (gerador), T-02.1.3 (agendador), T-02.1.4 (StimulusPlayer).
+
+## US-02.1 / T-02.1.2: gerador da sequência
+- Classes (Ritmo.NBack, C# puro): SequenceGenerator, PhaseSequence, Probe, ProbeKind, SeededRandom (sorteio próprio com semente, igual em qualquer plataforma). Testes: SequenceGeneratorTests (EditMode).
+- Uso: SequenceGenerator.Generate(ids do StimulusBank, PhaseSettings.DistinctStimuli, BlocksPerPhase, N, ProbesPerPhase, semente). A sonda k fica no timestamp blocos + k (L-05 d) e entra na contagem das seguintes.
+- Distrator = som de N-1 ou N+1 passos atrás (resposta do Lucas, ver Docs/decisoes-provisorias.md). Em N=1 a isca é mais rara, porque a sonda Sim repete o som.
+- Aluno monta: nada no Editor. Só rodar SequenceGeneratorTests.
+- Lacunas: nenhuma aberta. N=0 não é gerado aqui (fica para o treino).
+- Falta para a story: T-02.1.3 (agendador) e T-02.1.4 (StimulusPlayer).
