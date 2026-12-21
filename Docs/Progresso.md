@@ -22,3 +22,10 @@
 # T-01.1.3: Desenhar ou escolher os ícones universais do jogo (play, pausa, volume, silenciar, recarregar, voltar ao início, porta, pasta e a escada do [Mais fácil]) e importá-los
 
 - ícones importados em Assets/_Project/Art/Icons/ como Sprite; origem em LICENSES.md
+
+## US-02.1 / T-02.1.1: sons e StimulusBank
+- Classe: StimulusBank (Ritmo.Audio): id -> AudioClip; GetClip (falha nomeando o id), TryGetClip, IdAt, Count. Testes: StimulusBankTests (EditMode), 6.
+- Sons: 5 WAV sintetizados por Tools/SynthStimuli/synthesize_stimuli.py em Assets/_Project/Audio/Stimuli/; origem em Assets/ThirdParty/AudioLicenses/Stimuli-5-sons.md.
+- Aluno monta: importar os 5 WAV; criar o asset StimulusBank (Create > Ritmo > Stimulus Bank) em Assets/_Project/ScriptableObjects/Stimuli/ e preencher 5 linhas em Entries (id: gota, tambor, toc, chocalho, assobio; clip: o WAV de mesmo nome).
+- Lacunas: nenhuma. Os ids em texto minúsculo são decisão interna.
+- Falta para a story: T-02.1.2 (gerador), T-02.1.3 (agendador), T-02.1.4 (StimulusPlayer).
