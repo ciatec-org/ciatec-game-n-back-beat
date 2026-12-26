@@ -26,14 +26,15 @@
 ## US-02.1 / T-02.1.1: sons e StimulusBank
 - Classe: StimulusBank (Ritmo.Audio): id -> AudioClip; GetClip (falha nomeando o id), TryGetClip, IdAt, Count. Testes: StimulusBankTests (EditMode), 6 verdes.
 - Sons: 5 WAV sintetizados por Tools/SynthStimuli/synthesize_stimuli.py em Assets/_Project/Audio/Stimuli/; origem em Assets/ThirdParty/AudioLicenses/Stimuli-5-sons.md.
-- Aluno monta: importar os 5 WAV; criar o asset StimulusBank (Create > Ritmo > Stimulus Bank) em Assets/_Project/ScriptableObjects/Stimuli/ e preencher 5 linhas em Entries (id: gota, tambor, toc, chocalho, assobio; clip: o WAV de mesmo nome).
+- Aluno monta: importar os 5 WAV; criar o asset StimulusBank (Create > Ritmo > Stimulus Bank) em Assets/_Project/ScriptableObjects/Stimuli/ e preencher 5 linhas em Entries (id: gota, tambor, toc, chocalho, assobio; clip: o WAV de mesmo nome); marcar Preload Audio Data nos 5 WAV (sugestão da revisão) e commitar Assets/ThirdParty/AudioLicenses/Stimuli-5-sons.md.meta gerado pela Unity.
+- Ajuste pós-revisão: pico do assobio reduzido para 0.14 em Tools/SynthStimuli/synthesize_stimuli.py (RMS ~ -22.5 dBFS, alinhado aos outros 4 sons) e assobio.wav regerado.
 - Lacunas: nenhuma. Os ids em texto minúsculo são decisão interna.
 - Falta para a story: T-02.1.3 (agendador) e T-02.1.4 (StimulusPlayer).
 
 ## US-02.1 / T-02.1.2: gerador da sequência
 - Classes (Ritmo.NBack, C# puro): SequenceGenerator, PhaseSequence, Probe, ProbeKind, SeededRandom (sorteio próprio com semente, igual em qualquer plataforma). Testes: SequenceGeneratorTests (EditMode), verdes.
 - Uso: SequenceGenerator.Generate(ids do StimulusBank, PhaseSettings.DistinctStimuli, BlocksPerPhase, N, ProbesPerPhase, semente). A sonda k fica no timestamp blocos + k (L-05 d) e entra na contagem das seguintes.
-- Distrator = som de N-1 ou N+1 passos atrás (resposta do Lucas, ver Docs/decisoes-provisorias.md). Em N=1 a isca é mais rara, porque a sonda Sim repete o som.
+- Distrator = som de N-1 ou N+1 passos atrás; se nenhum servir, continua voltando em N+2, N+3... até achar um som diferente do alvo (resposta do Lucas + revisão do PR, ver Docs/decisoes-provisorias.md). N=1 agora está coberto em NaoMatch_AMetadeAproximadaEDistrator.
 - Aluno monta: nada no Editor.
 - Lacunas: nenhuma aberta. N=0 não é gerado aqui (fica para o treino).
 - Falta para a story: T-02.1.3 (agendador) e T-02.1.4 (StimulusPlayer).
