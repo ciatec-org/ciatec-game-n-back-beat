@@ -17,7 +17,7 @@ Registro das lacunas das stories: a pergunta, a resposta e quem respondeu. Sem r
 - Opções: (a) distrator = som que já tocou na fase; "outra" = som da fase que ainda não tocou; (b) distrator = som de N-1 ou N+1 passos atrás (a isca clássica do N-back), "outra" = qualquer outro som que não seja o de N atrás; (c) como (a), mas o mediador escolhe a proporção no painel.
 - Resposta: (b).
 - Quem respondeu: Lucas (desenvolvedor).
-- Como ficou no código: a sonda "outra" prefere um som que não seja isca e só usa uma isca se não houver outro. Quando a isca coincide com o som de N atrás, a sonda sorteada como distrator vira "outra"; isso é comum em N=1, porque a sonda Sim repete o som e o de N+1 atrás passa a ser igual ao alvo.
+- Como ficou no código: a sonda "outra" prefere um som que não seja isca e só usa uma isca se não houver outro. Quando nem N-1 nem N+1 servem como isca (por serem iguais ao de N atrás ou não existirem — comum em N=1 após uma sonda Sim), o gerador continua voltando (N+2, N+3...) até achar o primeiro som diferente do alvo. Só se todos os sons anteriores forem iguais ao alvo é que a sonda sorteada como distrator vira "outra".
 
 ## Decisões internas (o jogador não percebe; sem pergunta)
 
