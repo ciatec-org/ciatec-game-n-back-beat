@@ -16,6 +16,10 @@ RATE = 44100
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUT = REPO_ROOT / "Assets" / "_Project" / "Audio" / "Stimuli"
 PEAK = 0.4          # ~ -8 dBFS: suave, sem pico alto
+# O assobio é uma senoide contínua (1,5–1,95 kHz), então com o mesmo pico fica ~9 dB acima dos outros em RMS.
+PEAK_BY_SOUND = {
+    "assobio": 0.14,  # RMS ~ -22,5 dBFS, próximo aos demais sons
+}
 MAX_SECONDS = 0.45  # cabe numa batida a 120 BPM (0,5 s) sem invadir a seguinte
 FADE = 0.008        # 8 ms de entrada e saída, sem estalo
 
@@ -101,14 +105,14 @@ SOUNDS = {
 }
 
 
-def finish(samples):
+def finish(samples, peak=PEAK):
     fade = n_samples(FADE)
     for i in range(min(fade, len(samples))):
         gain = i / fade
         samples[i] *= gain
         samples[-1 - i] *= gain
     top = max(abs(s) for s in samples) or 1.0
-    return [s / top * PEAK for s in samples]
+    return [s / top * peak for s in samples]
 
 
 def write_wav(path, samples):
@@ -123,7 +127,8 @@ def main():
     folder = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_OUT
     folder.mkdir(parents=True, exist_ok=True)
     for name, build in SOUNDS.items():
-        samples = finish(build())
+        peak = PEAK_BY_SOUND.get(name, PEAK)
+        samples = finish(build(), peak=peak)
         assert len(samples) / RATE <= MAX_SECONDS, f"{name} passa de {MAX_SECONDS} s"
         write_wav(folder / f"{name}.wav", samples)
         print(f"{name}.wav  {len(samples) / RATE:.2f} s")
