@@ -71,10 +71,36 @@ namespace Ritmo.Tests.EditMode
                 foreach (Probe probe in sequence.Probes)
                 {
                     string target = sequence.StimulusAt(probe.ReferenceTimestamp);
-                    string nearer = n - 1 >= 1 ? sequence.StimulusAt(probe.Timestamp - (n - 1)) : null;
+                    var expectedLures = new HashSet<string>();
+                    if (n - 1 >= 1)
+                    {
+                        string nearer = sequence.StimulusAt(probe.Timestamp - (n - 1));
+                        if (nearer != target)
+                        {
+                            expectedLures.Add(nearer);
+                        }
+                    }
+
                     int fartherTimestamp = probe.Timestamp - (n + 1);
-                    string farther = fartherTimestamp >= 0 ? sequence.StimulusAt(fartherTimestamp) : null;
-                    bool isLure = probe.StimulusId != target && (probe.StimulusId == nearer || probe.StimulusId == farther);
+                    if (fartherTimestamp >= 0)
+                    {
+                        string farther = sequence.StimulusAt(fartherTimestamp);
+                        if (farther != target)
+                        {
+                            expectedLures.Add(farther);
+                        }
+                    }
+
+                    for (int distance = n + 2; expectedLures.Count == 0 && probe.Timestamp - distance >= 0; distance++)
+                    {
+                        string earlier = sequence.StimulusAt(probe.Timestamp - distance);
+                        if (earlier != target)
+                        {
+                            expectedLures.Add(earlier);
+                        }
+                    }
+
+                    bool isLure = probe.StimulusId != target && expectedLures.Contains(probe.StimulusId);
                     string where = $"N={n}, semente {seed}, timestamp {probe.Timestamp}";
 
                     if (probe.Kind == ProbeKind.Distractor)
@@ -91,6 +117,7 @@ namespace Ritmo.Tests.EditMode
             }
         }
 
+        [TestCase(1)]
         [TestCase(2)]
         [TestCase(3)]
         public void NaoMatch_AMetadeAproximadaEDistrator(int n)
