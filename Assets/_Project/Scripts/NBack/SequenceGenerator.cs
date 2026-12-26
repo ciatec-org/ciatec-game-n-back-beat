@@ -5,7 +5,7 @@ namespace Ritmo.NBack
 {
     /// <summary>
     /// Gera a sequência de uma fase (L-06): sorteio com semente, 50% de sondas que pedem Sim
-    /// e metade das outras como distrator (o som de N-1 ou N+1 passos atrás). As sondas continuam a contagem dos blocos (L-05 d):
+    /// e metade das outras como distrator (o som de N-1 ou N+1 passos atrás; se nenhum servir, continua voltando em N+2, N+3...). As sondas continuam a contagem dos blocos (L-05 d):
     /// a sonda k fica no timestamp blocos + k e é julgada contra o de N antes dela.
     /// </summary>
     public static class SequenceGenerator
@@ -138,6 +138,7 @@ namespace Ritmo.NBack
         }
 
         // Iscas: sons de N-1 e N+1 passos atrás que não são o de N atrás.
+        // Se nenhum servir (comum em N=1 após uma sonda Sim), continua voltando (N+2, N+3...) até achar um diferente.
         private static List<string> Lures(string target, List<string> timeline, int timestamp, int n)
         {
             var lures = new List<string>(2);
@@ -147,6 +148,12 @@ namespace Ritmo.NBack
             }
 
             AddLure(lures, target, timeline, timestamp - (n + 1));
+
+            for (int distance = n + 2; lures.Count == 0 && timestamp - distance >= 0; distance++)
+            {
+                AddLure(lures, target, timeline, timestamp - distance);
+            }
+
             return lures;
         }
 
