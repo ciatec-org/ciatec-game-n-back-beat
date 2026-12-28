@@ -38,3 +38,11 @@
 - Aluno monta: nada no Editor.
 - Lacunas: nenhuma aberta. N=0 não é gerado aqui (fica para o treino).
 - Falta para a story: T-02.1.3 (agendador) e T-02.1.4 (StimulusPlayer).
+
+## US-02.1 / T-02.1.3: agendador dos timestamps
+- Classes: TimestampScheduler (Ritmo.NBack, C# puro); IAudioClock e DspAudioClock (Ritmo.Audio). Testes: TimestampSchedulerTests (EditMode), com relógio falso.
+- Uso: Start(PhaseSettings.Bpm, PhaseSettings.BlocksPerPhase); a cada quadro, TryGetNext em laço e PlayScheduled no dspTime entregue; IsFinished quando a fase para.
+- O primeiro som sai 0,1 s depois do Start e cada timestamp é entregue até 0,2 s antes (folgas técnicas, no código).
+- Aluno monta: nada no Editor.
+- Lacunas: nenhuma.
+- Falta para a story: T-02.1.4 (StimulusPlayer).
