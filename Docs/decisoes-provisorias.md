@@ -25,3 +25,11 @@ Registro das lacunas das stories: a pergunta, a resposta e quem respondeu. Sem r
 - **US-02.1 / T-02.1.1:** os ids dos sons são texto minúsculo (`gota`, `tambor`, `toc`, `chocalho`, `assobio`); os 5 WAV ficam em `Assets/_Project/Audio/Stimuli/` e são gerados por `Tools/SynthStimuli/synthesize_stimuli.py`.
 - **US-01.1 / T-01.1.3:** os ícones ficam em `Assets/_Project/Art/Icons/`, importados como Sprite.
 - **US-02.1 / T-02.1.2:** o sorteio usa `SeededRandom` (SplitMix64), e não `System.Random`, para a mesma semente dar a mesma sequência em qualquer plataforma. A sonda k fica no timestamp blocos + k (L-05 d). N=0 não é gerado aqui e fica para a story do treino.
+
+
+## US-02.1 / T-02.1.4: travada durante a fase — ABERTA (confirmar)
+- Pergunta: se o jogo travar no meio da fase, o que acontece com os sons atrasados? (sugestão do revisor: três tocaram juntos depois de 2,5 s)
+- Opções: (a) o resto da fase é empurrado e segue um som por batida; (b) a fase recomeça com a mesma semente; (c) os sons atrasados são pulados.
+- Recomendação: (a), porque mantém os 6 sons, um por batida. A (c) deixaria a criança sem um som que conta no gabarito.
+- Resposta: (a) Quem respondeu: Lucas
+- Como está no código: (a).
