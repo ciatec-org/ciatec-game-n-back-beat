@@ -46,3 +46,9 @@
 - Aluno monta: nada no Editor.
 - Lacunas: nenhuma.
 - Falta para a story: T-02.1.4 (StimulusPlayer).
+
+## US-02.1 / T-02.1.4: StimulusPlayer
+- Classes (Ritmo.NBack): StimulusPlayer (Play(ids, bpm), eventos StimulusScheduled e Finished); StimulusPreview (provisório, sai quando existir o PhaseController). TimestampScheduler passou a empurrar o resto da fase depois de uma travada. Testes: StimulusPlayerTests e TimestampSchedulerTests (EditMode).
+- Aluno monta: na 03_Gameplay, GameObject StimulusPlayer com AudioSource (Play On Awake desmarcado), StimulusPlayer (stimulusBank e audioSource) e StimulusPreview (stimulusPlayer, stimulusBank, phaseSettings). O segundo AudioSource é criado pelo código.
+- Lacunas: ABERTA (confirmar) o que fazer numa travada, ver Docs/decisoes-provisorias.md.
+- Fica para conferir no Play: 6 sons, um por segundo (cenário 1).

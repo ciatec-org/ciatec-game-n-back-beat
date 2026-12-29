@@ -67,8 +67,20 @@ namespace Ritmo.NBack
         {
             timestamp = nextTimestamp;
             dspTime = TimeOf(nextTimestamp);
+            if (nextTimestamp >= BlockCount)
+            {
+                return false;
+            }
 
-            if (nextTimestamp >= BlockCount || dspTime - clock.DspTime > LookAheadSeconds)
+            // Depois de uma travada, empurra o resto da fase: os sons não saem juntos nem se perdem.
+            double now = clock.DspTime;
+            if (dspTime < now)
+            {
+                startTime += now + StartDelaySeconds - dspTime;
+                dspTime = TimeOf(nextTimestamp);
+            }
+
+            if (dspTime - now > LookAheadSeconds)
             {
                 return false;
             }

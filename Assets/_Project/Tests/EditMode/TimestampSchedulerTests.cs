@@ -104,18 +104,28 @@ namespace Ritmo.Tests.EditMode
         }
 
         [Test]
-        public void QuadroTravado_EntregaTodosComOHorarioOriginal()
+        public void QuadroTravado_NaoJuntaSons_EOsRestantesSeguemUmPorBatida()
         {
             var clock = new FakeAudioClock();
             var scheduler = new TimestampScheduler(clock);
             scheduler.Start(60, 6);
-            double firstTime = scheduler.TimeOf(0);
+            var delivered = Run(clock, scheduler, 1.5);
+            Assert.AreEqual(2, delivered.Count);
 
-            clock.DspTime += 30;
-            var delivered = Run(clock, scheduler, 0);
+            clock.DspTime += 2.5;
+            var afterHitch = Run(clock, scheduler, 0);
+            Assert.AreEqual(1, afterHitch.Count);
+            Assert.Greater(afterHitch[0].dspTime, clock.DspTime);
+            delivered.AddRange(afterHitch);
+            delivered.AddRange(Run(clock, scheduler, 10));
 
             Assert.AreEqual(6, delivered.Count);
-            Assert.AreEqual(firstTime + 5, delivered[5].dspTime, Tolerance);
+            for (int i = 1; i < delivered.Count; i++)
+            {
+                Assert.GreaterOrEqual(delivered[i].dspTime - delivered[i - 1].dspTime, 1.0 - Tolerance);
+            }
+
+            Assert.AreEqual(delivered[5].dspTime + 1.0, scheduler.EndTime, Tolerance);
         }
 
         [Test]
