@@ -52,3 +52,14 @@
 - Aluno monta: na 03_Gameplay, GameObject StimulusPlayer com AudioSource (Play On Awake desmarcado), StimulusPlayer (stimulusBank e audioSource) e StimulusPreview (stimulusPlayer, stimulusBank, phaseSettings). O segundo AudioSource é criado pelo código.
 - Lacunas: ABERTA (confirmar) o que fazer numa travada, ver Docs/decisoes-provisorias.md.
 - Fica para conferir no Play: 6 sons, um por segundo (cenário 1).
+
+## US-02.2 / T-02.2.1: regra do julgamento
+- Classe: AnswerJudge (Ritmo.NBack, C# puro): ExpectedYes e IsCorrect sobre a lista de sons já tocados (blocos e sondas anteriores). Testes: AnswerJudgeTests (EditMode).
+- Lacunas: nenhuma. Aluno monta: nada.
+
+## US-02.2 / T-02.2.2: painel Sim/Não
+- Classe: AnswerPanel (Ritmo.UI): Show, Hide, evento Answered; fundo a 35% em 0,25 s. Testes: AnswerPanelTests (EditMode).
+- Ritmo.UI.asmdef passou a referenciar Agentes.Runtime; Ritmo.Tests.EditMode.asmdef, Ritmo.UI e UnityEngine.UI.
+- Aluno monta: na 03_Gameplay, Canvas > AnswerPanel (componente AnswerPanel) com DimOverlay, YesButton e NoButton; ligar yesButton, noButton e dimOverlay; salvar como prefab em Assets/_Project/Prefabs/Gameplay/.
+- Lacunas: RESPONDIDA (ícones, cores, lados e saída do painel), ver Docs/decisoes-provisorias.md.
+- Falta para a story: T-02.2.3 (PhaseController) e T-02.2.4 (tempo e barra).
