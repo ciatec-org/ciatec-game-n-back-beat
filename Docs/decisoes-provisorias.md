@@ -4,7 +4,7 @@ Registro das lacunas das stories: a pergunta, a resposta e quem respondeu. Sem r
 
 ## Perguntas
 
-### US-01.2 / T-01.2.1 (build Windows): ícone do jogo — ABERTA
+### US-01.2 / T-01.2.1 (build Windows): ícone do jogo — RESPONDIDA
 - Pergunta: qual a arte do ícone do jogo no Player Settings (Default Icon)? O Product Name já está como "Ritmo".
 - Opções: (a) um ícone provisório até o design fechar; (b) um ícone definitivo feito pelo time; (c) deixar o ícone padrão da Unity nesta entrega.
 - Recomendação: (a), trocável depois no Inspector sem mexer em código.
@@ -27,9 +27,16 @@ Registro das lacunas das stories: a pergunta, a resposta e quem respondeu. Sem r
 - **US-02.1 / T-02.1.2:** o sorteio usa `SeededRandom` (SplitMix64), e não `System.Random`, para a mesma semente dar a mesma sequência em qualquer plataforma. A sonda k fica no timestamp blocos + k (L-05 d). N=0 não é gerado aqui e fica para a story do treino.
 
 
-## US-02.1 / T-02.1.4: travada durante a fase — ABERTA (confirmar)
+## US-02.1 / T-02.1.4: travada durante a fase — RESPONDIDA
 - Pergunta: se o jogo travar no meio da fase, o que acontece com os sons atrasados? (sugestão do revisor: três tocaram juntos depois de 2,5 s)
 - Opções: (a) o resto da fase é empurrado e segue um som por batida; (b) a fase recomeça com a mesma semente; (c) os sons atrasados são pulados.
 - Recomendação: (a), porque mantém os 6 sons, um por batida. A (c) deixaria a criança sem um som que conta no gabarito.
 - Resposta: (a) Quem respondeu: Lucas
 - Como está no código: (a).
+
+## US-02.2 / T-02.2.2: aparência e saída do painel Sim/Não — RESPONDIDA
+- Pergunta: quais ícones, cores e lados para Sim e Não, e como o painel sai da tela? A story pede ícones e cores distintas, mas não diz quais, e só descreve a entrada.
+- Opções: (a) Sim à esquerda, verde #8FE39A com o ícone "check"; Não à direita, azul #3F6FC4 com o ícone "x"; o painel some de uma vez; (b) o mesmo, com polegar para cima e para baixo; (c) o mesmo de (a), com o escurecimento saindo em 0,25 s.
+- Recomendação: (a). Verde para Sim segue a fala do tutorial ("toque no verde"), e o par evita o vermelho de erro.
+- Como está no código: o painel some de uma vez.
+- Resposta: (a)  Quem respondeu: Lucas
