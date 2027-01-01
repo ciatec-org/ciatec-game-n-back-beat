@@ -25,6 +25,8 @@ Todos os ícones deste diretório vêm de um único conjunto: **Tabler Icons**.
 | `Icon_Folder.png` | folder | Pasta | https://tabler.io/icons/icon/folder |
 | `Icon_Stairs.png` | stairs | Escada do [Mais fácil] | https://tabler.io/icons/icon/stairs |
 | `stairs-up.png` | stairs-up | Escada subindo (alternativa) | https://tabler.io/icons/icon/stairs-up |
+| `Icon_Check.png` | check | Botão Sim | https://tabler.io/icons/icon/check |
+| `Icon_X.png` | x | Botão Não | https://tabler.io/icons/icon/x |
 
 Os PNG não foram alterados depois da exportação (sem recolorir nem redimensionar fora da Unity).
 

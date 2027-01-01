@@ -1,7 +1,7 @@
 {
     "name": "Ritmo.UI",
     "rootNamespace": "Ritmo.UI",
-    "references": ["Ritmo.Core", "Ritmo.NBack", "Ritmo.Profiles", "Ritmo.Feedback", "Ritmo.Mediator", "UnityEngine.UI", "Unity.TextMeshPro"],
+    "references": ["Ritmo.Core", "Ritmo.NBack", "Ritmo.Profiles", "Ritmo.Feedback", "Ritmo.Mediator", "UnityEngine.UI", "Unity.TextMeshPro", "Agentes.Runtime"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
@@ -12,3 +12,5 @@
     "versionDefines": [],
     "noEngineReferences": false
 }
+
+
